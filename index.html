@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>¡Feliz Cumpleaños!</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-theme="sunset">
+  <!-- Capas de fondo y efectos -->
+  <div class="ambient-orbs" aria-hidden="true"></div>
+  <div id="balloons-layer" aria-hidden="true"></div>
+  <div id="hearts-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div id="transitionCurtain" class="transition-curtain" aria-hidden="true">
+    <div class="curtain-loader">
+      <span class="curtain-spinner"></span>
+      <span id="curtainText">Cargando tarjeta...</span>
+    </div>
+  </div>
+  <div id="themeRipple" class="theme-ripple" aria-hidden="true"></div>
+
+  
+  <div id="bearHugOverlay" class="bear-hug-overlay hidden" role="dialog" aria-label="Sorpresa final">
+    <div class="bear-hug-card">
+      <div class="final-badge">🎁 Sorpresa Final Desbloqueada</div>
+
+      <div class="final-gif-wrap">
+        <img id="finalRewardGif" src="assets/img/regalofinal.gif" alt="Regalo final" />
+      </div>
+
+      <h3>¡Un abrazo gigante para ti!</h3>
+      <p class="hug-voucher">
+        <strong>🎟️ Vale por tu regalo especial:</strong><br />
+        Una salida juntos, tu comida favorita y muchos abrazos. ✨
+      </p>
+      <button id="closeHugBtn" class="btn btn-pink" type="button">¡Me encantó! Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Audio único -->
+  <audio id="bgMusic" src="assets/audio/cancion.mp3" loop preload="auto"></audio>
+
+  <main class="fullscreen-stage">
+    
+    <section id="introScreen" class="intro-fullscreen">
+      <div class="gift-stage" id="giftTrigger" role="button" tabindex="0" aria-label="Destapar regalo">
+        <img id="openGiftGif" class="open-gift-gif hidden" src="" alt="Sorpresa al abrir" />
+
+        <svg id="popBearSvg" class="pop-bear" viewBox="0 0 180 140" aria-hidden="true">
+          <circle cx="46" cy="40" r="20" fill="#8d5524" />
+          <circle cx="46" cy="40" r="10" fill="#d99b66" />
+          <circle cx="134" cy="40" r="20" fill="#8d5524" />
+          <circle cx="134" cy="40" r="10" fill="#d99b66" />
+          <circle cx="90" cy="74" r="40" fill="#9c612c" />
+          <ellipse cx="90" cy="85" rx="18" ry="13" fill="#f1cba5" />
+          <ellipse cx="90" cy="80" rx="7" ry="4.5" fill="#3b2314" />
+          <circle cx="74" cy="66" r="5" fill="#24140a" />
+          <circle cx="106" cy="66" r="5" fill="#24140a" />
+          <path d="M82 91 Q90 98 98 91" stroke="#3b2314" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+
+        <div class="gift-box">
+          <div class="gift-lid"><span class="bow">🎀</span></div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+          </div>
+        </div>
+      </div>
+
+      <h1>¡Tengo una sorpresa para ti!</h1>
+      <p class="subtitle">Toca la caja para abrir tu regalo ✨</p>
+      <button id="openBtn" class="btn btn-glow" type="button">Destapar regalo 🎁</button>
+    </section>
+
+    
+    <section id="loginScreen" class="login-fullscreen hidden" aria-label="Inicio de sesión de aniversario">
+      <div class="login-card">
+        <span class="login-badge">🔐 Ups... debes iniciar sesión</span>
+
+        <svg id="loginBearSvg" class="login-bear mood-far" viewBox="0 0 220 180" aria-hidden="true">
+          <circle cx="54" cy="48" r="24" fill="#8d5524" />
+          <circle cx="54" cy="48" r="12" fill="#d99b66" />
+          <circle cx="166" cy="48" r="24" fill="#8d5524" />
+          <circle cx="166" cy="48" r="12" fill="#d99b66" />
+          <circle cx="110" cy="96" r="56" fill="#9c612c" />
+          <ellipse cx="110" cy="112" rx="24" ry="17" fill="#f1cba5" />
+          <ellipse cx="110" cy="105" rx="9" ry="6" fill="#3b2314" />
+          <g class="bear-eyes">
+            <circle class="eye-l" cx="88" cy="84" r="6.5" fill="#24140a" />
+            <circle class="eye-r" cx="132" cy="84" r="6.5" fill="#24140a" />
+          </g>
+          <path class="brow-l" d="M76 70 Q88 64 100 71" stroke="#3b2314" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path class="brow-r" d="M120 71 Q132 64 144 70" stroke="#3b2314" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <circle class="cheek-l" cx="72" cy="104" r="8" fill="#ff758c" opacity="0.2" />
+          <circle class="cheek-r" cx="148" cy="104" r="8" fill="#ff758c" opacity="0.2" />
+          <path class="bear-mouth" d="M98 124 Q110 124 122 124" stroke="#3b2314" stroke-width="3.8" fill="none" stroke-linecap="round" />
+          <text class="bear-hearts" x="110" y="30" text-anchor="middle" font-size="24" opacity="0">💖 ✨ 💖</text>
+        </svg>
+
+        <h2>Acceso exclusivo</h2>
+        <p id="bearHint" class="login-hint">Escribe la fecha de nuestro aniversario (11-03-2020)</p>
+
+        <form id="anniversaryForm" class="login-form" autocomplete="off">
+          <input
+            id="anniversaryInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="12"
+            placeholder="01-01-0101"
+            aria-label="Fecha de aniversario"
+            required
+          />
+          <button type="submit" class="btn btn-glow">Entrar a mi regalo 🔓</button>
+        </form>
+
+        <div class="meter-wrap" aria-hidden="true">
+          <div id="matchBar" class="match-bar"></div>
+        </div>
+
+        <div class="game-tools">
+          <button id="btnHint" class="btn btn-gold btn-sm" type="button">💡 Pista (1/3)</button>
+          <button id="btnQuickChips" class="btn btn-ghost btn-sm" type="button">🎲 Jugar con fichas</button>
+        </div>
+
+        <div id="chipsGame" class="chips-game hidden" aria-label="Armar fecha por fichas">
+          <div class="chip-group">
+            <span>Día</span>
+            <div class="chip-row" data-part="day">
+              <button type="button" class="chip" data-val="03">03</button>
+              <button type="button" class="chip" data-val="11">11</button>
+              <button type="button" class="chip" data-val="20">20</button>
+            </div>
+          </div>
+          <div class="chip-group">
+            <span>Mes</span>
+            <div class="chip-row" data-part="month">
+              <button type="button" class="chip" data-val="01">01</button>
+              <button type="button" class="chip" data-val="03">03</button>
+              <button type="button" class="chip" data-val="11">11</button>
+            </div>
+          </div>
+          <div class="chip-group">
+            <span>Año</span>
+            <div class="chip-row" data-part="year">
+              <button type="button" class="chip" data-val="2019">2019</button>
+              <button type="button" class="chip" data-val="2020">2020</button>
+              <button type="button" class="chip" data-val="2021">2021</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="loginError" class="login-error" role="alert"></p>
+
+        <button id="backToIntroBtn" class="btn btn-ghost btn-sm" type="button">← Volver a la caja</button>
+
+      <div id="welcomeBanner" class="welcome-banner hidden" aria-live="polite">
+          <div class="welcome-modal">
+            <span class="welcome-tag">✨ Acceso concedido</span>
+            <h3>¡Bienvenida a nuestro rincón!</h3>
+            <p>Desde el <strong>11-03-2020</strong> sumando regalos. Preparando tu regalo...</p>
+            <div class="welcome-progress">
+              <div id="welcomeBar" class="welcome-bar"></div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    
+    <section id="surpriseScreen" class="surprise-fullscreen hidden">
+      <header class="hud-top">
+        <span class="badge">🎉 ¡Feliz Cumpleaños!</span>
+        <span id="noteCounter" class="counter">1 / 8</span>
+      </header>
+
+      <div class="note-viewport" id="swipeZone">
+        <article id="noteWindow" class="note-window enter-next">
+          <div class="shine" aria-hidden="true"></div>
+          <div class="gif-frame">
+            <img id="noteGif" src="assets/img/nota-1.gif" alt="GIF de la tarjeta" />
+          </div>
+          <h2 id="noteTitle">Tarjeta 1</h2>
+          <p id="messageText" class="message-box"></p>
+
+          
+          <div id="finalRewardBox" class="final-reward hidden">
+            <p class="final-hint">✨ ¡Llegaste al final! Tienes un último regalo esperando:</p>
+            <div class="final-actions">
+              <button id="btnOpenFinal" class="btn btn-glow btn-pulse" type="button">
+                🎁 Abrir regalo final
+              </button>
+              <button id="btnReplay" class="btn btn-ghost" type="button">
+                🔁 Repetir recorrido
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="hud-bottom">
+        <div class="nav-notes">
+          <button id="btnPrevNote" class="btn btn-ghost" type="button">← Anterior</button>
+          <div id="dots" class="dots" aria-label="Indicador de tarjetas"></div>
+          <button id="btnNote" class="btn btn-pink" type="button">Siguiente →</button>
+        </div>
+
+        <div class="actions-grid">
+          <button id="btnParty" class="btn btn-gold" type="button">🎈 ¡Más fiesta!</button>
+          <button id="btnHearts" class="btn btn-rose" type="button">💖 Corazones</button>
+          <button id="btnTheme" class="btn btn-violet" type="button">🎨 Fondo</button>
+          <button id="btnMusic" class="btn btn-teal" type="button">⏸ Música</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
